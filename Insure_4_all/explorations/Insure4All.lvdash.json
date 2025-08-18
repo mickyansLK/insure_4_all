@@ -1,0 +1,221 @@
+{
+  "datasets": [
+    {
+      "name": "69cfb8ec",
+      "displayName": "claims_by_region",
+      "queryLines": [
+        "SELECT * FROM insure_for_all.gold.claims_by_region"
+      ]
+    },
+    {
+      "name": "88788400",
+      "displayName": "monthly_sales",
+      "queryLines": [
+        "SELECT * FROM insure_for_all.gold.monthly_sales"
+      ]
+    },
+    {
+      "name": "4935f0e0",
+      "displayName": "retention_vs_cancellation",
+      "queryLines": [
+        "SELECT * FROM insure_for_all.gold.retention_vs_cancellation"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "e4038dc0",
+      "displayName": "Claims & Retention Dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "9cfd12b2",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "69cfb8ec",
+                  "fields": [
+                    {
+                      "name": "sum(claims)",
+                      "expression": "SUM(`claims`)"
+                    },
+                    {
+                      "name": "region",
+                      "expression": "`region`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(claims)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Regional Claims Distribution"
+                },
+                "color": {
+                  "fieldName": "region",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "region"
+                }
+              },
+              "frame": {
+                "showDescription": false,
+                "showTitle": false,
+                "headerAlignment": "left"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "d883689a",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "4935f0e0",
+                  "fields": [
+                    {
+                      "name": "event_month",
+                      "expression": "`event_month`"
+                    },
+                    {
+                      "name": "sum(retention_rate)",
+                      "expression": "SUM(`retention_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "event_month",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "event_month"
+                },
+                "y": {
+                  "fieldName": "sum(retention_rate)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Sum of retention_rate"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "d53ffc94",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "88788400",
+                  "fields": [
+                    {
+                      "name": "month",
+                      "expression": "`month`"
+                    },
+                    {
+                      "name": "sum(sales_amount)",
+                      "expression": "SUM(`sales_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "area",
+              "encodings": {
+                "x": {
+                  "fieldName": "month",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "month"
+                },
+                "y": {
+                  "fieldName": "sum(sales_amount)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Sum of sales_amount"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "0a86808f",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "7d8ce90a",
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {},
+              "frame": {
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS"
+    }
+  ],
+  "uiSettings": {
+    "locale": "en-GB",
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    }
+  }
+}
