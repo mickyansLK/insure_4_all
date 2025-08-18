@@ -1,6 +1,18 @@
-# New Pipeline 2025-08-16 14:00
+# Insure4All Pipeline
 
-Welcome to the **New Pipeline 2025-08-16 14:00** project! This repository contains all source code, transformations, and utilities for the data pipeline.
+Welcome to the **Insure4All Pipeline** project! This repository contains all source code, transformations, and utilities for the data pipeline.
+
+---
+
+## 💼 Business Problem
+
+This pipeline addresses the challenge of consolidating, transforming, and analyzing raw data from multiple sources to provide accurate, timely insights for operational decision-making and reporting. By automating data ingestion, cleaning, and aggregation, the pipeline enables stakeholders to monitor key metrics and anomalies, supporting improved resource allocation and business performance.
+
+---
+
+## 🗺️ Pipeline Diagram
+
+![Pipeline Diagram](./docs/pipeline_diagram.png)
 
 ---
 
@@ -22,7 +34,7 @@ Welcome to the **New Pipeline 2025-08-16 14:00** project! This repository contai
 
 1. **Explore Transformations**  
    Navigate to the `transformations` folder.  
-   - Review the sample file: `sample_trips_aug_16_1400.py` for syntax and structure.
+   - Review the sample file: `transform_customers.py` for syntax and structure.
    - Reference: [Databricks DLT Python Reference](https://docs.databricks.com/dlt/python-ref.html)
 
 2. **Run Code**
